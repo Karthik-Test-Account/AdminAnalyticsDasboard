@@ -1,0 +1,38 @@
+<nav class="bg-gray-800 p-4 text-white flex items-center justify-between shadow-md relative z-40">
+    <div class="flex items-center gap-4">
+        <button class="md:hidden p-2 rounded hover:bg-gray-700 relative z-50" (click)="toggleMenu()" aria-label="Toggle menu">
+            <svg *ngIf="!isOpen" xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+            <svg *ngIf="isOpen" xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+        </button>
+
+        <h1 class="text-xl font-bold tracking-wide">Admin Dashboard</h1>
+        <span class="hidden sm:inline text-gray-500">|</span>
+        <span class="hidden sm:inline text-blue-400 font-medium">Logged in as: {{ username || 'User' }}</span>
+    </div>
+
+    <!-- Desktop admin navigation -->
+    <div *ngIf="role === 'admin'" class="hidden md:flex gap-6">
+        <a routerLink="/admin/dashboard" routerLinkActive="border-b-4 border-white" class="text-gray-300 hover:text-white px-3 py-2 transition" [routerLinkActiveOptions]="{exact: true}">Analytics</a>
+        <a routerLink="/admin/users" routerLinkActive="border-b-4 border-white" class="text-gray-300 hover:text-white px-3 py-2 transition">Users</a>
+    </div>
+
+    <div class="hidden sm:block">
+        <button (click)="logout()" class="bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded transition">Logout</button>
+    </div>
+
+    <!-- Mobile dropdown menu -->
+    <div *ngIf="isOpen" class="md:hidden absolute left-0 right-0 top-full mt-2 bg-gray-800 shadow-md p-4 z-50">
+        <div class="flex flex-col gap-2">
+            <div class="text-blue-400 font-medium">Logged in as: {{ username || 'User' }}</div>
+            <ng-container *ngIf="role === 'admin'">
+                <a (click)="toggleMenu()" routerLink="/admin/dashboard" class="text-gray-300 hover:text-white px-3 py-2 rounded">Analytics</a>
+                <a (click)="toggleMenu()" routerLink="/admin/users" class="text-gray-300 hover:text-white px-3 py-2 rounded">Users</a>
+            </ng-container>
+            <button (click)="logout()" class="bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded mt-2">Logout</button>
+        </div>
+    </div>
+</nav>

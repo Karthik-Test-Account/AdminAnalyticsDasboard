@@ -1,0 +1,18 @@
+.container { max-width: 1280px; margin: 0 auto; }
+.card { border-radius: 0.5rem; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+
+/* Chart responsiveness: use viewport height so chart scales on different devices */
+.chart-container { position: relative; width: 100%; max-width: 100%; height: 40vh; }
+
+/* Pie/Doughnut chart container - slightly shorter */
+.chart-container-pie { position: relative; width: 100%; max-width: 100%; height: 35vh; }
+
+@media (max-width: 768px) {
+  .chart-container { height: 50vh; }
+  .chart-container-pie { height: 45vh; }
+}
+
+@media (min-width: 1280px) {
+  .chart-container { height: 38vh; }
+  .chart-container-pie { height: 35vh; }
+}

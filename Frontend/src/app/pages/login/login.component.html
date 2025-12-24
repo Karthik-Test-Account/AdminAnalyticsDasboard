@@ -1,0 +1,33 @@
+<div class="flex items-center justify-center min-h-screen bg-gray-100">
+  <div class="w-full max-w-md p-8 bg-white rounded-lg shadow-lg">
+    <h2 class="text-3xl font-bold text-center text-gray-800 mb-6">Welcome Back</h2>
+    
+    <form (ngSubmit)="onLogin()">
+      <div class="mb-4">
+        <label class="block text-gray-700 font-medium mb-2">Username</label>
+        <input [(ngModel)]="username" name="username" type="text" 
+               class="w-full p-3 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500" 
+               placeholder="Enter admin" required>
+      </div>
+      
+      <div class="mb-6">
+        <label class="block text-gray-700 font-medium mb-2">Password</label>
+        <input [(ngModel)]="password" name="password" type="password" 
+               class="w-full p-3 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500" 
+               placeholder="Enter admin password" required>
+      </div>
+
+      <p *ngIf="errorMsg" class="text-red-500 text-sm mb-4 text-center bg-red-50 p-2 rounded">{{ errorMsg }}</p>
+      
+      <button type="submit" class="w-full bg-blue-600 text-white font-bold p-3 rounded hover:bg-blue-700 transition duration-200">
+        Login to Dashboard
+      </button>
+
+      <div class="mt-4 text-center">
+        <p class="text-gray-600">Don't have an account? 
+          <a routerLink="/signup" class="text-blue-600 font-semibold hover:underline cursor-pointer">Sign Up</a>
+        </p>
+      </div>
+    </form>
+  </div>
+</div>

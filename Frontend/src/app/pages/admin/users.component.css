@@ -1,0 +1,10 @@
+.table { width: 100%; }
+.btn { padding: 0.5rem 0.75rem; border-radius: 0.375rem; }
+
+/* Ensure table wrapper shows horizontal scrollbar on very small devices */
+.overflow-x-auto { -webkit-overflow-scrolling: touch; }
+
+/* Make action buttons full-width on very small screens */
+@media (max-width: 420px) {
+	td > .px-3 { width: 100%; }
+}

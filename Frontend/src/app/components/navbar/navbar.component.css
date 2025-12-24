@@ -1,0 +1,11 @@
+/* Ensure dropdown appears above other content */
+.navbar-dropdown { z-index: 50; }
+
+/* Slight spacing tweak for small screens */
+@media (max-width: 768px) {
+	nav { padding-left: 0.75rem; padding-right: 0.75rem; }
+}
+
+/* Improve link tap targets on mobile */
+.chart-container + nav a, nav a { display: inline-block; }
+
